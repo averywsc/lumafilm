@@ -1,0 +1,22 @@
+{
+  "name": "Lumafilm",
+  "short_name": "Lumafilm",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#242321",
+  "theme_color": "#242321",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "small.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

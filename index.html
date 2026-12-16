@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#242321">
+<title>Lumafilm · Film Camera &amp; Darkroom</title>
+<meta name="description" content="Shoot or import a photo, compare 18 film stocks and develop a scan with your own grain and glow. Free, with on-device processing.">
+<meta property="og:title" content="Lumafilm · Film Camera &amp; Darkroom">
+<meta property="og:description" content="Try 18 film stocks, watch a negative develop and explore grain in 3D.">
+<meta property="og:image" content="https://averywsc.github.io/lumafilm/coast.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="library.css">
+</head>
+<body>
+<main id="app">
+<section id="camera">
+<header class="metal">
+<div class="brand">
+<svg viewBox="0 0 184 32" aria-label="Lumafilm" role="img" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+<g transform="translate(8 1) skewX(-13)">
+<path d="M1 0v25h15 M20 0v21l4 4h10l4-4V0 M43 26V1l10 14L63 1v25 M68 26V7l6-6h11v25 M68 14h17 M91 26V1h16 M91 13h13 M112 0v26 M118 0v25h15 M137 26V1l10 14 10-14v25"/>
+<path stroke="#dc4630" stroke-width="2.1" d="M1 30H19"/></g></svg>
+<button id="stock" class="lcd" data-act="stock">Liminal 640T</button>
+</div>
+<button data-act="settings" class="tune" aria-label="Settings" data-icon="settings"></button>
+<button data-act="meter" class="dial" aria-label="Light meter and exposure"><svg viewBox="0 0 100 100" id="meter"></svg></button>
+</header>
+<div id="well">
+<div id="finder">
+<canvas id="preview"></canvas>
+<div class="corners"></div>
+<button id="source" data-act="scene" aria-label="Change demo scene">DEMO</button><button id="aspect" data-act="ratio" aria-label="Change aspect ratio">3:2</button>
+<div id="focus" hidden></div>
+<button id="live" data-act="live"><i data-icon="camera"></i> Use camera</button>
+<button data-act="development" id="progress" hidden><span class="between"><span id="p-text"></span><span id="p-wait"></span></span><div class="track"><b></b></div></button>
+</div>
+<div id="develop" class="metal" hidden></div>
+</div>
+<footer class="metal">
+<div class="controls">
+<button class="key" id="flash" data-act="flash" aria-label="Flash"><i data-icon="off"></i><small>Off</small></button>
+<button class="lcd" id="zoom" data-act="zoom" aria-label="Zoom">1x</button>
+<button id="reading" class="lcd" data-act="manual" aria-label="Set simulated ISO and shutter speed"><span>ISO <b id="iso">640</b></span><span>SHUTTER <b id="speed">1/125 s</b></span></button>
+<button class="lcd" id="ev" data-act="meter" aria-label="Exposure compensation">+0.0</button>
+<button id="flip" class="key" data-act="flip" aria-label="Switch camera"><i data-icon="flip"></i><small>Rear</small></button>
+</div>
+<div class="bottom">
+<button id="roll" data-act="gallery" aria-label="Light table"><i data-icon="photos"></i><img alt="" hidden></button>
+<button id="shutter" data-act="capture" aria-label="Take photo"><span></span></button>
+<button class="key" id="import" data-act="import" aria-label="Import photos"><i data-icon="import"></i><small>Import</small></button>
+</div>
+<svg class="mark" viewBox="0 0 122 14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-label="Analog">
+<path d="M1 12 8 2h3l7 10 M21 12V2h3l12 10h2V2 M41 12l7-10h3l7 10 M62 2v8l2 2h13 M83 2h12l2 2v6l-2 2H83l-2-2V4z M120 2h-15l-2 2v6l2 2h13l2-2V7h-8"/></svg>
+</footer>
+</section>
+<section id="page" hidden></section>
+<section id="library" aria-label="Film stocks" role="dialog" aria-modal="true" hidden></section>
+<div id="shade" hidden><section id="sheet" role="dialog" aria-modal="true"></section></div>
+<div id="toast" role="status" hidden></div>
+<input id="files" type="file" accept="image/*" multiple hidden>
+<video id="feed" muted playsinline autoplay hidden></video>
+<img id="sample" src="coast.png" alt="" hidden>
+<img id="day" src="meadow.png" alt="" hidden>
+</main>
+<script src="stocks.js"></script>
+<script src="film.js"></script>
+<script src="main.js"></script>
+<script src="scope.js"></script>
+<script src="library.js"></script>
+<script>init().catch(err=>{console.error(err);toast('Could not open the light table.')})</script>
+</body></html>
